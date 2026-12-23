@@ -1,5 +1,7 @@
 const os = require("os")
 
+const hostname = os.hostname()
+
 module.exports = (req, res, next) => {
     if (req.path.indexOf("/auth-header-required") === 0) {
         if (req.get("Authorization") !== "Bearer 123456") {
@@ -14,7 +16,7 @@ module.exports = (req, res, next) => {
     }
 
     if (req.path.indexOf("/hostname") === 0) {
-        res.json({ hostname: os.hostname() })
+        res.json({ hostname })
         return
     }
 
